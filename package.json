@@ -1,0 +1,17 @@
+{
+  "name": "trading-research-lab-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static dashboard for BrainAi Trading Research Lab paper-trading arena runs.",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "node -e \"console.log('static site: no build step')\""
+  },
+  "keywords": [
+    "trading",
+    "paper-trading",
+    "dashboard",
+    "brainai",
+    "hermes"
+  ]
+}

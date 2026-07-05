@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Research Lab — BTC 1h Arena</title>
+<style>
+:root {
+  --bg:#0b0e13; --panel:#111720; --panel2:#0f141c; --ink:#e8edf3; --muted:#8d99a8;
+  --line:#222b38; --soft:#18212d; --green:#49d18d; --amber:#f0b85a; --red:#ff6b6b; --blue:#7bb5ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); }
+.shell { max-width:1220px; margin:0 auto; padding:26px; }
+header { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:start; margin-bottom:20px; }
+.kicker { color:var(--muted); font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+h1 { margin:6px 0 8px; font-size:34px; letter-spacing:-.04em; line-height:1.02; }
+.sub { color:var(--muted); max-width:760px; line-height:1.5; }
+.badge { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); padding:8px 11px; border-radius:999px; background:#0e141d; font-family:var(--mono); font-size:12px; color:var(--amber); }
+.grid { display:grid; gap:14px; }
+.metrics { grid-template-columns:repeat(6, 1fr); margin-bottom:14px; }
+.card { background:linear-gradient(180deg, var(--panel), var(--panel2)); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:0 16px 50px rgba(0,0,0,.22); }
+.metric .label { color:var(--muted); font-size:12px; font-family:var(--mono); }
+.metric .value { margin-top:10px; font-size:24px; font-weight:750; letter-spacing:-.03em; }
+.metric .note { color:var(--muted); margin-top:6px; font-size:12px; }
+.main { grid-template-columns:2fr 1fr; align-items:stretch; }
+.chart-card { padding:0; overflow:hidden; }
+.chart-head { display:flex; justify-content:space-between; align-items:center; padding:16px 18px; border-bottom:1px solid var(--line); }
+.chart-title { font-weight:700; }
+.chart-meta { font-family:var(--mono); color:var(--muted); font-size:12px; }
+svg { display:block; width:100%; height:auto; }
+.agent-grid { grid-template-columns:repeat(3,1fr); margin-top:14px; }
+.agent h3 { margin:0 0 10px; font-size:15px; }
+.agent p { color:var(--muted); line-height:1.45; margin:0 0 12px; font-size:14px; }
+.signal { font-family:var(--mono); font-size:12px; display:inline-block; padding:6px 9px; border-radius:999px; border:1px solid var(--line); color:var(--amber); background:#19150c; }
+.side { display:grid; gap:14px; }
+.decision { border-color:#3a321e; background:linear-gradient(180deg,#171511,#111720); }
+.decision .big { font-size:40px; font-weight:850; letter-spacing:-.06em; color:var(--amber); margin:8px 0; }
+.list { display:grid; gap:10px; margin-top:12px; }
+.item { display:grid; grid-template-columns:84px 1fr; gap:10px; align-items:start; font-size:14px; }
+.item b { color:var(--ink); font-family:var(--mono); font-size:12px; }
+.item span { color:var(--muted); line-height:1.35; }
+.range { margin-top:14px; height:10px; border-radius:999px; background:linear-gradient(90deg,var(--red),var(--amber),var(--green)); position:relative; }
+.pin { position:absolute; top:-6px; width:4px; height:22px; border-radius:8px; background:white; left:calc(71.54% - 2px); box-shadow:0 0 0 4px rgba(255,255,255,.12); }
+.footer { margin-top:14px; color:var(--muted); font-size:12px; font-family:var(--mono); display:flex; justify-content:space-between; gap:12px; }
+a { color:var(--blue); text-decoration:none; }
+@media (max-width:960px) { .metrics { grid-template-columns:repeat(2,1fr); } .main,.agent-grid { grid-template-columns:1fr; } header { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <div>
+    <div class="kicker">FlowMemory / Trading Research Lab / Monitor Surface</div>
+    <h1>BTC 1h Arena Run</h1>
+    <div class="sub">หน้าดูผลรันแรกแบบ read-only / paper-trading จาก Hyperliquid public data. สรุปนี้ไม่ใช่คำแนะนำการลงทุนและยังไม่เปิด paper trade เพราะ signal ยังไม่ confirm และ data coverage ยังจำกัด.</div>
+  </div>
+  <div class="badge">Decision: WATCH · no trade</div>
+</header>
+<section class="grid metrics">
+  <div class="card metric"><div class="label">Last close</div><div class="value">$62,911</div><div class="note">BTC 1h candle</div></div>
+  <div class="card metric"><div class="label">48h change</div><div class="value" style="color:var(--green)">+2.13%</div><div class="note">from 61,601</div></div>
+  <div class="card metric"><div class="label">RSI 14h</div><div class="value">41.8</div><div class="note">not bullish confirm</div></div>
+  <div class="card metric"><div class="label">ATR 14h</div><div class="value">246</div><div class="note">USD / 1h</div></div>
+  <div class="card metric"><div class="label">Funding 72h avg</div><div class="value">0.000013</div><div class="note">mild positive</div></div>
+  <div class="card metric"><div class="label">Spread</div><div class="value">$1</div><div class="note">bid 62,871 / ask 62,872</div></div>
+</section>
+<section class="grid main">
+  <div class="card chart-card">
+    <div class="chart-head"><div><div class="chart-title">48h price path</div><div class="chart-meta">range 61,531 → 63,460</div></div><div class="chart-meta">SMA12 62,933 · SMA48 62,621</div></div>
+    <svg viewBox="0 0 760 240" aria-label="BTC close price sparkline">
+      <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#49d18d" stop-opacity=".30"/><stop offset="1" stop-color="#49d18d" stop-opacity="0"/></linearGradient></defs>
+      <path d="M 10.0,230.0 L 25.7,202.1 L 41.5,187.6 L 57.2,194.6 L 73.0,176.4 L 88.7,169.2 L 104.5,203.3 L 120.2,178.5 L 136.0,167.4 L 151.7,163.9 L 167.4,164.4 L 183.2,83.9 L 198.9,90.1 L 214.7,114.5 L 230.4,112.8 L 246.2,87.1 L 261.9,130.0 L 277.7,119.9 L 293.4,106.5 L 309.1,97.7 L 324.9,128.6 L 340.6,124.7 L 356.4,113.7 L 372.1,116.2 L 387.9,125.8 L 403.6,123.1 L 419.4,127.3 L 435.1,102.5 L 450.9,112.5 L 466.6,96.7 L 482.3,64.2 L 498.1,65.6 L 513.8,16.6 L 529.6,30.4 L 545.3,11.8 L 561.1,21.4 L 576.8,10.0 L 592.6,27.6 L 608.3,35.1 L 624.0,55.0 L 639.8,68.4 L 655.5,97.3 L 671.3,86.3 L 687.0,78.0 L 702.8,90.0 L 718.5,86.0 L 734.3,49.6 L 750.0,65.6 L 750.0,230.0 L 10.0,230.0 Z" fill="url(#fill)"/>
+      <path d="M 10.0,230.0 L 25.7,202.1 L 41.5,187.6 L 57.2,194.6 L 73.0,176.4 L 88.7,169.2 L 104.5,203.3 L 120.2,178.5 L 136.0,167.4 L 151.7,163.9 L 167.4,164.4 L 183.2,83.9 L 198.9,90.1 L 214.7,114.5 L 230.4,112.8 L 246.2,87.1 L 261.9,130.0 L 277.7,119.9 L 293.4,106.5 L 309.1,97.7 L 324.9,128.6 L 340.6,124.7 L 356.4,113.7 L 372.1,116.2 L 387.9,125.8 L 403.6,123.1 L 419.4,127.3 L 435.1,102.5 L 450.9,112.5 L 466.6,96.7 L 482.3,64.2 L 498.1,65.6 L 513.8,16.6 L 529.6,30.4 L 545.3,11.8 L 561.1,21.4 L 576.8,10.0 L 592.6,27.6 L 608.3,35.1 L 624.0,55.0 L 639.8,68.4 L 655.5,97.3 L 671.3,86.3 L 687.0,78.0 L 702.8,90.0 L 718.5,86.0 L 734.3,49.6 L 750.0,65.6" fill="none" stroke="#49d18d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="10" x2="750" y1="120" y2="120" stroke="#222b38" stroke-dasharray="4 6"/>
+    </svg>
+    <svg viewBox="0 0 760 90" aria-label="BTC volume bars" style="border-top:1px solid var(--line); background:#0d1219">
+      <g fill="#7bb5ff" opacity=".42"><rect x="8.0" y="61.7" width="10.1" height="20.3" rx="1.5" /><rect x="23.5" y="58.4" width="10.1" height="23.6" rx="1.5" /><rect x="39.0" y="60.3" width="10.1" height="21.7" rx="1.5" /><rect x="54.5" y="59.7" width="10.1" height="22.3" rx="1.5" /><rect x="70.0" y="66.2" width="10.1" height="15.8" rx="1.5" /><rect x="85.5" y="42.1" width="10.1" height="39.9" rx="1.5" /><rect x="101.0" y="57.0" width="10.1" height="25.0" rx="1.5" /><rect x="116.5" y="75.4" width="10.1" height="6.6" rx="1.5" /><rect x="132.0" y="70.9" width="10.1" height="11.1" rx="1.5" /><rect x="147.5" y="77.1" width="10.1" height="4.9" rx="1.5" /><rect x="163.0" y="70.6" width="10.1" height="11.4" rx="1.5" /><rect x="178.5" y="8.0" width="10.1" height="74.0" rx="1.5" /><rect x="194.0" y="35.4" width="10.1" height="46.6" rx="1.5" /><rect x="209.5" y="38.0" width="10.1" height="44.0" rx="1.5" /><rect x="225.0" y="69.8" width="10.1" height="12.2" rx="1.5" /><rect x="240.5" y="39.2" width="10.1" height="42.8" rx="1.5" /><rect x="256.0" y="57.8" width="10.1" height="24.2" rx="1.5" /><rect x="271.5" y="75.5" width="10.1" height="6.5" rx="1.5" /><rect x="287.0" y="74.7" width="10.1" height="7.3" rx="1.5" /><rect x="302.5" y="77.9" width="10.1" height="4.1" rx="1.5" /><rect x="318.0" y="74.1" width="10.1" height="7.9" rx="1.5" /><rect x="333.5" y="66.1" width="10.1" height="15.9" rx="1.5" /><rect x="349.0" y="76.4" width="10.1" height="5.6" rx="1.5" /><rect x="364.5" y="76.6" width="10.1" height="5.4" rx="1.5" /><rect x="380.0" y="73.4" width="10.1" height="8.6" rx="1.5" /><rect x="395.5" y="81.6" width="10.1" height="0.4" rx="1.5" /><rect x="411.0" y="81.2" width="10.1" height="0.8" rx="1.5" /><rect x="426.5" y="80.5" width="10.1" height="1.5" rx="1.5" /><rect x="442.0" y="76.9" width="10.1" height="5.1" rx="1.5" /><rect x="457.5" y="82.0" width="10.1" height="0.0" rx="1.5" /><rect x="473.0" y="54.9" width="10.1" height="27.1" rx="1.5" /><rect x="488.5" y="70.1" width="10.1" height="11.9" rx="1.5" /><rect x="504.0" y="29.5" width="10.1" height="52.5" rx="1.5" /><rect x="519.5" y="50.9" width="10.1" height="31.1" rx="1.5" /><rect x="535.0" y="45.1" width="10.1" height="36.9" rx="1.5" /><rect x="550.5" y="40.2" width="10.1" height="41.8" rx="1.5" /><rect x="566.0" y="51.2" width="10.1" height="30.8" rx="1.5" /><rect x="581.5" y="70.1" width="10.1" height="11.9" rx="1.5" /><rect x="597.0" y="49.5" width="10.1" height="32.5" rx="1.5" /><rect x="612.5" y="66.9" width="10.1" height="15.1" rx="1.5" /><rect x="628.0" y="68.3" width="10.1" height="13.7" rx="1.5" /><rect x="643.5" y="61.3" width="10.1" height="20.7" rx="1.5" /><rect x="659.0" y="76.5" width="10.1" height="5.5" rx="1.5" /><rect x="674.5" y="70.8" width="10.1" height="11.2" rx="1.5" /><rect x="690.0" y="75.6" width="10.1" height="6.4" rx="1.5" /><rect x="705.5" y="81.7" width="10.1" height="0.3" rx="1.5" /><rect x="721.0" y="72.1" width="10.1" height="9.9" rx="1.5" /><rect x="736.5" y="78.1" width="10.1" height="3.9" rx="1.5" /></g>
+    </svg>
+  </div>
+  <aside class="side">
+    <div class="card decision"><div class="kicker">Arbiter</div><div class="big">WATCH</div><div class="sub">Momentum ยังบวกอ่อน ๆ แต่ volume fade + RSI weak + ไม่มี news/MCP context จึงไม่ chase.</div></div>
+    <div class="card"><div class="chart-title">Trigger levels</div><div class="list">
+      <div class="item"><b>BULL</b><span>1h close > <b>63,460</b> พร้อม volume > ~900 BTC</span></div>
+      <div class="item"><b>PULLBACK</b><span>โซน <b>62,400–62,600</b> แล้ว reclaim <b>62,621</b></span></div>
+      <div class="item"><b>RISK</b><span>1h close <b>62,401</b> = risk-off / rerun analysis</span></div>
+    </div><div class="range"><div class="pin"></div></div><div class="footer"><span>48h low 61,531</span><span>last 62,911</span><span>48h high 63,460</span></div></div>
+  </aside>
+</section>
+<section class="grid agent-grid">
+  <div class="card agent"><h3>Agent A — Momentum</h3><p>Trend structure ยังบวก: SMA12 > SMA24 > SMA48 และ 48h +2.13% แต่ต้องรอ reclaim high.</p><span class="signal">Signal: WATCH · confidence medium</span></div>
+  <div class="card agent"><h3>Agent B — Mean Reversion</h3><p>ราคาอยู่กลาง-บนของ range ไม่เหมาะ chase; รอ pullback ใกล้ 62.4–62.6k แล้วดู reclaim.</p><span class="signal">Signal: HOLD/WATCH · confidence medium</span></div>
+  <div class="card agent"><h3>Agent C — News/Risk</h3><p>ข้อมูลยังมีแค่ Hyperliquid technical/microstructure ไม่มี news, sentiment, หรือ TradingView MCP.</p><span class="signal">Signal: WATCH · confidence low</span></div>
+</section>
+<div class="footer"><span>Static deploy · raw data retained in BrainAi FlowMemory</span><span>Generated for BrainAi FlowMemory</span></div>
+</main>
+</body>
+</html>
